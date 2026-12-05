@@ -1,0 +1,17 @@
+{
+  "name": "Isotope",
+  "manufacturer": "Stephane Schmitz",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "SkIS",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/isotope-arm32.so",
+  "file64": "VST/isotope-arm64.so",
+  "description": "Isotope: a paraphonic, semi-modular analogue-style synthesizer. Two oscillators that morph from sine to tone mod, with sync and a paraphonic mode, a 12 dB low-pass / band-pass / high-pass filter that self-oscillates, overdrive, two ADSRs, a morphing LFO up to audio rate, a bucket-brigade delay, sample & hold, slew, attenuators and a 56-jack patch bay with eight cables. 57 programs: basses, leads, paraphonic keys, drums, patch-bay modulation, effects and tempo-synced sounds.",
+  "author": "Stephane Schmitz",
+  "url": "https://github.com/eldontyrellcorp/mpc-plugin-isotope",
+  "license": "GPL-3.0-only"
+}

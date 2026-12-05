@@ -1,0 +1,103 @@
+# index, name: Isotope's parameters (tests/check_params.py)
+0	OSC1 Tune
+1	OSC1 Shape
+2	OSC1 Width
+3	OSC1 Range
+4	OSC2 Tune
+5	OSC2 Shape
+6	OSC2 Width
+7	OSC2 Range
+8	OSC Mix
+9	OSC Sync
+10	Paraphonic
+11	VCF Mode
+12	VCF Freq
+13	VCF Reso
+14	Key Track
+15	Mod Depth
+16	Env Depth
+17	Noise
+18	VCA Bias
+19	LFO Rate
+20	LFO Shape
+21	LFO Key Sync
+22	Delay Time
+23	Repeats
+24	Delay Mix
+25	Drive
+26	Tone
+27	OD Level
+28	Volume
+29	S&H Rate
+30	S&H Glide
+31	Slew
+32	Porta Time
+33	Att 1
+34	Att 2
+35	Env1 Attack
+36	Env1 Decay
+37	Env1 Sustain
+38	Env1 Release
+39	Env2 Attack
+40	Env2 Decay
+41	Env2 Sustain
+42	Env2 Release
+43	Cable 1 From
+44	Cable 1 To
+45	Cable 1 Level
+46	Cable 2 From
+47	Cable 2 To
+48	Cable 2 Level
+49	Cable 3 From
+50	Cable 3 To
+51	Cable 3 Level
+52	Cable 4 From
+53	Cable 4 To
+54	Cable 4 Level
+55	Cable 5 From
+56	Cable 5 To
+57	Cable 5 Level
+58	Cable 6 From
+59	Cable 6 To
+60	Cable 6 Level
+61	Cable 7 From
+62	Cable 7 To
+63	Cable 7 Level
+64	Cable 8 From
+65	Cable 8 To
+66	Cable 8 Level
+67	Note Priority
+68	Tune Snap
+69	OSC1 Shapes
+70	OSC2 Shapes
+71	LFO Shapes
+72	LFO Sync
+73	LFO One Shot
+74	Env Retrigger
+75	VCF Mod Source
+76	VCF Mod Amount
+77	Assign Out
+78	Bend Range
+79	Delay Sync
+80	VCA Velocity
+81	LFO Light
+82	S&H Light
+83	Program
+84	Program View
+85	FX1 Type
+86	FX1 Mix
+87	FX1 Param 1
+88	FX1 Param 2
+89	FX2 Type
+90	FX2 Mix
+91	FX2 Param 1
+92	FX2 Param 2
+93	FX3 Type
+94	FX3 Mix
+95	FX3 Param 1
+96	FX3 Param 2
+97	FX4 Type
+98	FX4 Mix
+99	FX4 Param 1
+100	FX4 Param 2
+101	FX Routing
