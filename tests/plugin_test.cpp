@@ -763,6 +763,18 @@ int main(int argc, char** argv)
         check(cost < 0.05, fmt("the cost with cables, the delay and a phaser: %.2f %%", cost * 100));
     }
 
+    // ---------------------------------------------------------------- MIDI CC
+    {
+        Plug p;
+        p.render({{0.0, 0xB0, 2, 127}, {0.0, 0xB0, 3, 0}}, 0.05);
+        check(std::fabs(p.get(p.find("Cable 8 Level")) - 1.0) < 0.01 && std::fabs(p.get(p.find("OSC1 Tune"))) < 0.01,
+              "CC 2 / CC 3 move Cable 8 Level and OSC1 Tune");
+        p.render({{0.0, 0xB0, 2, 64}}, 0.05);
+        check(std::fabs(p.get(p.find("Cable 8 Level")) - 64.0 / 127.0) < 0.01, "CC 2 at 64 is half");
+        p.render({{0.0, 0xB0, 14, 127}}, 0.05);
+        check(std::fabs(p.get(p.find("OSC1 Width")) - 1.0) < 0.01, "CC 14 at 127 puts the switch OSC1 Width on its last position");
+    }
+
     std::printf(fails ? "%d FAILED\n" : "ALL PASSED (0 failures)\n", fails);
     return fails ? 1 : 0;
 }

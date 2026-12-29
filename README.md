@@ -118,6 +118,52 @@ effects (reverbs on the pads and leads, chorus and ensemble on the saws, a rotar
 
 INIT comes last. The programs are levelled to the same loudness: their loudest 100 ms are within 5 dB.
 
+## MIDI controllers
+
+Isotope answers MIDI CC messages: the control moves on screen and in the sound, and the MPC's parameter display follows. A
+switch takes its position from an equal part of 0 to 127. Where the MIDI specification has a standard number for the
+job, Isotope uses it (5 portamento time, 7 volume, 71 resonance, 74 cutoff, 73/75/72 envelope 1 attack/decay/release, 76 LFO rate, 91, 92, 93 and 95 the four effect mixes); the other controls sit on numbers it leaves undefined or general purpose.
+
+| CC | Control | | CC | Control |
+|---|---|---|---|---|
+| 2 | Cable 8 Level | | 76 | LFO Rate |
+| 3 | OSC1 Tune | | 79 | FX4 Param 1 |
+| 4 | FX1 Param 1 | | 80 | Env2 Decay |
+| 5 | Porta Time | | 81 | Env2 Sustain |
+| 7 | Volume | | 82 | Env2 Release |
+| 8 | FX1 Param 2 | | 83 | Delay Time |
+| 9 | OSC1 Shape | | 84 | FX4 Param 2 |
+| 10 | FX2 Param 1 | | 85 | Repeats |
+| 12 | FX2 Param 2 | | 86 | Delay Mix |
+| 13 | FX3 Param 1 | | 87 | Drive |
+| 14 | OSC1 Width (switch) | | 89 | Tone |
+| 15 | OSC1 Range (switch) | | 90 | OD Level |
+| 16 | OSC2 Tune | | 91 | FX1 Mix |
+| 17 | OSC2 Shape | | 92 | FX2 Mix |
+| 18 | OSC2 Width (switch) | | 93 | FX3 Mix |
+| 19 | OSC2 Range (switch) | | 95 | FX4 Mix |
+| 20 | OSC Mix | | 102 | S&H Rate |
+| 21 | OSC Sync (switch) | | 103 | S&H Glide |
+| 22 | Paraphonic (switch) | | 104 | Slew |
+| 23 | VCF Mode (switch) | | 105 | Att 1 |
+| 24 | Key Track (switch) | | 106 | Att 2 |
+| 25 | Mod Depth | | 107 | VCF Mod Source (switch) |
+| 26 | Env Depth | | 108 | VCF Mod Amount |
+| 27 | Noise | | 109 | Bend Range |
+| 28 | VCA Bias | | 110 | VCA Velocity |
+| 29 | LFO Shape | | 111 | Note Priority (switch) |
+| 30 | Env1 Sustain | | 112 | Tune Snap (switch) |
+| 31 | Env2 Attack | | 113 | Cable 1 Level |
+| 70 | FX3 Param 2 | | 114 | Cable 2 Level |
+| 71 | VCF Reso | | 115 | Cable 3 Level |
+| 72 | Env1 Release | | 116 | Cable 4 Level |
+| 73 | Env1 Attack | | 117 | Cable 5 Level |
+| 74 | VCF Freq | | 118 | Cable 6 Level |
+| 75 | Env1 Decay | | 119 | Cable 7 Level |
+
+Also, as before: the mod wheel (CC 1), sustain (CC 64), pitch bend, aftertouch, program change and all notes off. Controls not in the table (the program, the patch bay's sources and destinations, the effects' types, the
+sequencer's buttons) are for the MPC's own automation.
+
 ## Differences from the hardware
 
 - Eight cables at a time (the hardware takes as many as it has jacks), each with its own LEVEL.
@@ -136,6 +182,15 @@ sh tests/run.sh             # every program, tuning, aliasing, the filter, parap
 - `tools/make_skin.py` draws the pages.
 - `tests/params.lock` keeps the parameters' numbers: new parameters go at the end.
 - `build/tests/plugin_test build/native/isotope.so --levels > src/program_levels.h` levels the programs again.
+
+## Changes
+
+**1.1.0**
+- MIDI CC control: 68 controllers move the panel's knobs and switches, with the standard numbers where the MIDI specification has one. The screen and the MPC's parameter display follow. See "MIDI controllers".
+- A CC that arrives in the middle of an audio buffer takes effect at once, not at the next buffer.
+- The parameters are unchanged (same numbers): projects saved with earlier versions load as they were.
+
+Earlier versions: see the GitHub releases.
 
 ## Licence
 
