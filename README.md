@@ -185,6 +185,11 @@ sh tests/run.sh             # every program, tuning, aliasing, the filter, parap
 
 ## Changes
 
+**Unreleased**
+- MIDI LEARN BLOCK (SETUP): the LFO and S&H lights are parameters told to the MPC, and its MIDI Learn took them
+  for the control being learned. LIGHTS (the default) keeps them dark and silent; ALL tells the MPC nothing at all
+  until it is turned off (a program's values reach the screen then); OFF is as before.
+
 **1.1.0**
 - MIDI CC control: 68 controllers move the panel's knobs and switches, with the standard numbers where the MIDI specification has one. The screen and the MPC's parameter display follow. See "MIDI controllers".
 - A CC that arrives in the middle of an audio buffer takes effect at once, not at the next buffer.
