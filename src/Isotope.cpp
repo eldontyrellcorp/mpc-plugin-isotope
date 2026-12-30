@@ -49,9 +49,10 @@ enum P
     kProgram, kProgramView,
     kFxBase,                                     // four effect slots: type, mix, two parameters
     kFxRouting = kFxBase + 4 * kFx,              // how the four slots are connected
+    kLearnBlock,                                 // what the MPC is not told (its MIDI Learn takes what is told)
     kNumParams
 };
-static_assert(kEnv1 == 35 && kCable1 == 43 && kPriority == 67 && kProgram == 83 && kFxBase == 85 && kNumParams == 102,
+static_assert(kEnv1 == 35 && kCable1 == 43 && kPriority == 67 && kProgram == 83 && kFxBase == 85 && kFxRouting == 101 && kNumParams == 103,
               "the parameters' numbers are permanent");
 
 const char* const kOutNames[kNumOut] = {"OSC 1", "OSC 2", "OSC Mix", "VCF 1", "VCF 2", "Overdrive", "VCA", "Output",
@@ -263,6 +264,9 @@ const std::vector<ProgramDef>& factoryPrograms()
 
 const int kNumPrograms = 57;
 
+// MIDI LEARN BLOCK: nothing held back; the LFO and S&H lights off; nothing told to the MPC at all
+enum { BlockOff = 0, BlockLights, BlockAll };
+
 class Isotope : public mpc::Plugin
 {
 public:
@@ -378,6 +382,7 @@ public:
             pct(("fx" + n + "_p2").c_str(), ("FX" + n + " Param 2").c_str(), 50, kFxBase + 4 * k + 3);
         }
         choice("fx_routing", "FX Routing", {"1>2>3>4", "1+2>3>4", "1>2 + 3>4", "1+2+3+4"}, Route1234, kFxRouting);
+        choice("learn_block", "MIDI Learn Block", {"Off", "Lights", "All"}, BlockLights, kLearnBlock);
 
         for (int i = 0; i < kNumParams; ++i) defaults_[(size_t)i] = param(i).def;
         int k = 0;
@@ -449,8 +454,9 @@ public:
         if (sinceLight_ >= (int)(0.03 * sr_))
         {
             sinceLight_ = 0;
-            mirror(kLfoLight, engine_.lfoLight() ? 1.0f : 0.0f, true);
-            mirror(kShLight, engine_.shLight() ? 1.0f : 0.0f, true);
+            const bool lights = getInt(kLearnBlock) == BlockOff;     // blocked: put out once, then silent
+            mirror(kLfoLight, lights && engine_.lfoLight() ? 1.0f : 0.0f, true);
+            mirror(kShLight, lights && engine_.shLight() ? 1.0f : 0.0f, true);
         }
         mirroring_.fetch_sub(1, std::memory_order_relaxed);
         tellHost();
@@ -812,7 +818,7 @@ private:
         const auto& v = programValues_[(size_t)k];
         for (int i = 0; i < kNumParams; ++i)
         {
-            if (i == kProgram || i == kProgramView || i == kLfoLight || i == kShLight || i == kBendRange) continue;
+            if (i == kProgram || i == kProgramView || i == kLfoLight || i == kShLight || i == kBendRange || i == kLearnBlock) continue;
             mirror(i, param(i).toNormalised(v[(size_t)i]), true);
         }
         mirror(kProgramView, (float)k / (float)(kNumPrograms - 1), true);
@@ -827,13 +833,22 @@ private:
     }
     void tellHost()
     {
+        const bool block = getInt(kLearnBlock) == BlockAll;          // what is held back is told when the block ends
         for (int w = 0; w < (int)notify_.size(); ++w)
-            for (uint32_t bits = notify_[(size_t)w].exchange(0, std::memory_order_relaxed); bits != 0; bits &= bits - 1)
+        {
+            uint32_t mask = ~0u;
+            if (block)
+            {
+                mask = 0;
+                for (int l : {(int)kLfoLight, (int)kShLight}) if (l >> 5 == w) mask |= 1u << (l & 31);   // (their going out)
+            }
+            for (uint32_t bits = notify_[(size_t)w].fetch_and(~mask, std::memory_order_relaxed) & mask; bits != 0; bits &= bits - 1)
             {
                 const int i = w * 32 + __builtin_ctz(bits);
                 trace_.add(mttrace::Automate, i, getNormalised(i), true);
                 notifyHostParameterChanged(i);
             }
+        }
     }
 
     Engine engine_;

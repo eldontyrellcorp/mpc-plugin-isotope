@@ -1105,7 +1105,8 @@ SETUP_RIGHT = [("OSC1 Shapes", "OSC 1 SHAPES", ["BLEND", "SWITCH"], "SHAPE morph
                ("LFO Shapes", "LFO SHAPES", ["BLEND", "SWITCH"], ""),
                ("LFO Sync", "LFO CLOCK", ["FREE", "MPC"], "MPC: RATE picks a division of the bar."),
                ("LFO One Shot", "LFO ONE SHOT", ["OFF", "ON"], "With KEY SYNC: one cycle per key."),
-               ("Delay Sync", "DELAY CLOCK", ["FREE", "MPC"], "MPC: TIME picks a note value.")]
+               ("Delay Sync", "DELAY CLOCK", ["FREE", "MPC"], "MPC: TIME picks a note value."),
+               ("MIDI Learn Block", "MIDI LEARN BLOCK", ["OFF", "LIGHTS", "ALL"], "What MIDI Learn must not catch from Isotope.")]
 
 
 def choice_row(ctx, d, p, title, labels, hint, x0, y, width, bh=36):
@@ -1130,7 +1131,7 @@ def draw_setup(ctx, img):
     for i, (p, t, labels, hint) in enumerate(SETUP_LEFT):
         choice_row(ctx, d, p, t, labels, hint, 44, 70 + 80 * i, 576)
     for i, (p, t, labels, hint) in enumerate(SETUP_RIGHT):
-        choice_row(ctx, d, p, t, labels, hint, 668, 70 + 76 * i, 568)
+        choice_row(ctx, d, p, t, labels, hint, 668, 66 + 67 * i, 568)
     # the knobs: the filter's MIDI modulation, velocity, bend; the program
     y = 512
     for (p, t, x) in (("VCF Mod Amount", "MOD AMOUNT", 80), ("VCA Velocity", "VELOCITY", 220), ("Bend Range", "BEND RANGE", 360)):
@@ -1151,7 +1152,7 @@ def setup_banks():
     return [((30, 40, 604, 330), ["Note Priority", "Env Retrigger", "Tune Snap", "VCF Mod Source"]),
             ((654, 40, 596, 330), ["OSC1 Shapes", "OSC2 Shapes", "LFO Shapes", "LFO Sync"]),
             ((30, 372, 604, 236), ["Assign Out", "VCF Mod Amount", "VCA Velocity", "Bend Range"]),
-            ((654, 372, 596, 236), ["LFO One Shot", "Delay Sync", "Program", None])]
+            ((654, 372, 596, 236), ["LFO One Shot", "Delay Sync", "Program", "MIDI Learn Block"])]
 
 
 # ------------------------------------------------------------------------------------------------ main

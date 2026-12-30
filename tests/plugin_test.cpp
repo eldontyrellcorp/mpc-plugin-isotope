@@ -734,6 +734,22 @@ int main(int argc, char** argv)
                   std::fabs(p.get(p.find("Program View")) * (p.e->numPrograms - 1) - prog) < 0.5,
               "a program: its values told to the host, PROGRAM VIEW shows it");
         check(displayUpdates == 0, "never a display update");
+        {   // MIDI LEARN BLOCK: what the host is told while the LFO runs, a program loads and a CC moves a control
+            Plug q;
+            auto told = [&](const char* n) { return (int)std::count(automated.begin(), automated.end(), q.find(n)); };
+            q.pct("LFO Rate", 45);
+            q.set("MIDI Learn Block", 0.0f); q.render({}, 0.1); automated.clear(); q.render(note(48, 1.0), 2.0);
+            check(told("LFO Light") > 2, "MIDI Learn Block off: the LFO light is told");
+            q.set("MIDI Learn Block", 0.5f); q.render({}, 0.1); automated.clear(); q.render(note(48, 1.0), 2.0);
+            check(automated.empty(), "lights: nothing told while playing");
+            q.program(q.prog("REESE")); q.render({}, 0.1);
+            check(told("VCF Freq") == 1 && told("LFO Light") == 0, "lights: a program is still told");
+            q.set("MIDI Learn Block", 1.0f); q.render({}, 0.1); automated.clear();
+            q.program(q.prog("SUB BASS")); q.render(note(48, 1.0), 2.0);
+            check(automated.empty() && std::fabs(q.get("MIDI Learn Block") - 1.0f) < 1e-4, "all: nothing told, a program leaves the block");
+            q.set("MIDI Learn Block", 0.5f); q.render({}, 0.1);
+            check(told("VCF Freq") == 1, "the block ended: what was held back is told");
+        }
         p.set("VCF Mode", 0.5f);
         p.render({}, 0.02);
         check(std::fabs(p.get("VCF Mode") - 0.5f) < 1e-4, "a three-way choice: the middle third is BP");
